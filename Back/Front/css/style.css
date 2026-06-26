@@ -1,0 +1,84 @@
+body {
+    font-family: Arial, sans-serif;
+    margin: 30px;
+}
+
+nav a {
+    margin-right: 15px;
+    text-decoration: none;
+    font-weight: bold;
+    color: #2c3e50;
+}
+
+nav a:hover {
+    color: #3498db;
+}
+
+input, button {
+    padding: 6px;
+    margin: 4px;
+}
+
+button {
+    cursor: pointer;
+}
+
+table {
+    border-collapse: collapse;
+    margin-top: 15px;
+    width: 100%;
+}
+
+th, td {
+    border: 1px solid #ccc;
+    padding: 8px;
+    text-align: center;
+}
+
+th {
+    background-color: #f2f2f2;
+}
+
+input,
+select {
+  min-width: 180px;
+  padding: 8px 40px 8px 10px;
+  border: 1px solid #aaa;
+  border-radius: 6px;
+  font-size: 15px;
+  outline: none;
+  transition: 0.2s;
+}
+
+input:focus,
+select:focus {
+  border-color: #4a90e2;
+  box-shadow: 0 0 0 2px rgba(74,144,226,0.15);
+}
+
+div > input,
+div > select {
+  margin-right: 8px;
+}
+
+.filteri {
+  display: flex;           /* 👈 isti red */
+  gap: 40px;               /* razmak između filtera */
+  align-items: flex-start; /* poravnanje */
+  margin: 15px 0;
+}
+
+.filter-box {
+  display: flex;
+  flex-direction: column;  /* elementi u koloni */
+  gap: 8px;
+}
+
+
+#slusaTable td {
+    padding: 10px;
+    border-bottom: 1px solid #eee;
+}
+#slusaTable tr:hover {
+    background-color: #f8f9fa;
+}

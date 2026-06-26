@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+    <meta charset="UTF-8">
+    <title>Preporuke Predmeta</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .container { padding: 20px; }
+        .back-nav { margin-bottom: 20px; border-bottom: 1px solid #eee; padding-bottom: 10px; }
+        
+        .grid-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .section-card {
+            border: 1px solid #ddd;
+            padding: 15px;
+            background: #fafafa;
+            border-radius: 4px;
+        }
+
+        .full-width { grid-column: span 2; }
+        h2, h3 { margin-top: 0; color: #333; }
+
+        .oblast-row {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            gap: 15px;
+            padding: 10px;
+            border-bottom: 1px solid #eee;
+            background: #fff;
+            align-items: center;
+        }
+
+        .input-mini { width: 100%; padding: 4px; border: 1px solid #ccc; }
+
+        .recommendation-list { list-style: none; padding: 0; margin-top: 10px; }
+        .recommendation-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 8px;
+            border-bottom: 1px solid #eee;
+            background: #fff;
+            margin-bottom: 4px;
+        }
+        
+        .score-badge { font-weight: bold; color: #0056b3; font-size: 0.9em; }
+        .btn-view { padding: 3px 8px; font-size: 12px; cursor: pointer; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="back-nav">
+        <button type="button" onclick="window.location.href='student_home.html'">Nazad na Dashboard</button>
+    </div>
+
+    <h2>Personalizovane Preporuke</h2>
+
+    <div class="section-card" style="margin-bottom: 20px; display: flex; align-items: center; gap: 15px;">
+    <label style="font-weight: bold;">Prikaži preporuke za semestar:</label>
+    <select id="selectSemestar" onchange="osveziSvePreporuke()" style="width: 100px;">
+        <option value="1">1.</option>
+        <option value="2">2.</option>
+        <option value="3">3.</option>
+        <option value="4">4.</option>
+        <option value="5">5.</option>
+        <option value="6">6.</option>
+        <option value="7">7.</option>
+        <option value="8">8.</option>
+    </select>
+    </div>
+
+    <div class="grid-container">
+
+        <div class="section-card">
+            <h3>Na osnovu tvojih afiniteta</h3>
+            <div id="preporukaAfiniteti" class="recommendation-list">Učitavanje...</div>
+        </div>
+
+        <div class="section-card">
+            <h3>Najviše novih materijala</h3>
+            <div id="preporukaMaterijali" class="recommendation-list">Učitavanje...</div>
+        </div>
+
+        <div class="section-card">
+            <h3>Najbolja prolaznost</h3>
+            <div id="preporukaProlaznost" class="recommendation-list">Učitavanje...</div>
+        </div>
+
+        <div class="section-card">
+            <h3>Najviša prosečna ocena</h3>
+            <div id="preporukaOcena" class="recommendation-list">Učitavanje...</div>
+        </div>
+
+        <div class="section-card full-width">
+            <h3>Najviše poena na predispitnim obavezama</h3>
+            <div id="preporukaPredispitne" class="recommendation-list">Učitavanje...</div>
+        </div>
+
+        <div class="section-card full-width">
+            <h3>Tvoja interesovanja i razumevanje oblasti</h3>
+            <p style="font-size: 13px; color: #666; margin-bottom: 15px;">
+                Oceni oblasti od 1 do 10 kako bismo ti pružili preciznije preporuke.
+            </p>
+            <div id="oblastiOcenjivanje">Učitavanje oblasti...</div>
+            <button type="button" onclick="sacuvajOceneOblasti()" style="margin-top: 15px;">Ažuriraj moje afinitete</button>
+        </div>
+
+    </div>
+</div>
+
+<script src="js/api.js"></script>
+<script src="js/preporuke.js"></script>
+</body>
+</html>

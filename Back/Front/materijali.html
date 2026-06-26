@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Materijali</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<nav>
+    <a href="index.html">Početna</a>
+    <a href="studenti.html">Studenti</a>
+    <a href="predmeti.html">Predmeti</a>
+    <a href="oblasti.html">Oblasti</a>
+    <a href="materijali.html">Materijali</a>
+    <a href="ispiti.html">Ispit</a>
+</nav>
+<hr>
+
+<h2>Materijali</h2>
+
+<!-- Dodavanje materijala -->
+<div>
+    <input id="ime" placeholder="Ime materijala">
+
+    <select id="tip">
+        <option value="" selected disabled>Izaberi tip</option>
+        <option value="pdf">PDF</option>
+        <option value="video">Video</option>
+        <option value="prezentacija">Prezentacija</option>
+        <option value="tekst">Tekstualni fajl</option>
+    </select>
+
+    <input id="godina" type="number" placeholder="Godina">
+    <input id="difficulty" type="number" step="0.1" placeholder="Difficulty">
+    <input id="url" type="url" placeholder="URL">
+    <input id="brojStrana" type="number" placeholder="Broj strana">
+    <input id="trajanje" type="number" placeholder="Trajanje">
+
+    <!-- ✅ PREPRAVLJENO: prosledi event -->
+    <button type="button" onclick="dodajMaterijal(event)">Dodaj</button>
+</div>
+
+<div id="materijalMsg" style="margin-top:10px; font-weight:bold;"></div>
+
+<hr>
+
+<!-- ✅ DODATO: KREIRAJ VEZU PREDMET–MATERIJAL -->
+<h3>Dodaj materijal u predmet</h3>
+<div style="border:1px solid #ddd; padding:12px; background:#fafafa; margin-bottom:12px;">
+    <div style="display:flex; gap:10px; flex-wrap:wrap;">
+        <select id="pmPredmet" style="min-width:220px;">
+            <option value="" selected disabled>Izaberi predmet</option>
+        </select>
+
+        <select id="pmMaterijal" style="min-width:220px;">
+            <option value="" selected disabled>Izaberi materijal</option>
+        </select>
+
+        <select id="pmZvanican" style="min-width:160px;">
+            <option value="" selected disabled>Zvaničan?</option>
+            <option value="true">Da</option>
+            <option value="false">Ne</option>
+        </select>
+    </div>
+
+    <div style="display:flex; gap:10px; margin-top:10px; flex-wrap:wrap;">
+        <input id="pmImportance" type="number" step="0.1" placeholder="Importance" style="width:160px;">
+        <input id="pmGodina" type="number" placeholder="Godina" style="width:160px;">
+        <input id="pmAkreditacija" placeholder="Akreditacija (npr. 2019)" style="width:220px;">
+    </div>
+
+    <button type="button" style="margin-top:10px;" onclick="dodajMaterijalUPredmet(event)">
+        Dodaj vezu
+    </button>
+
+    <div id="pmMsg" style="margin-top:10px; font-weight:bold;"></div>
+</div>
+<!-- ✅ KRAJ DODATOG -->
+
+<!-- Filteri -->
+<div class="filteri">
+
+    <div class="filter-box">
+        <h3>Filter po tipu materijala</h3>
+        <select id="filterTip">
+            <option value="" selected disabled>Izaberi tip</option>
+            <option value="pdf">PDF</option>
+            <option value="video">Video</option>
+            <option value="prezentacija">Prezentacija</option>
+            <option value="tekst">Tekstualni fajl</option>
+        </select>
+
+        <button type="button" onclick="filtrirajPoTipu()">Filtriraj</button>
+        <button type="button" onclick="ponistiFilter()">Poništi</button>
+    </div>
+
+    <div class="filter-box">
+        <h3>Filter po tezini</h3>
+        <select id="filterTezina">
+            <option value="" selected disabled>Izaberi tezinu</option>
+            <option value="1">1</option>
+            <option value="2">2</option>
+            <option value="3">3</option>
+            <option value="4">4</option>
+            <option value="5">5</option>
+        </select>
+
+        <button type="button" onclick="filtrirajPoTezini()">Filtriraj</button>
+        <button type="button" onclick="ponistiFilter()">Poništi</button>
+    </div>
+</div>
+
+<div id="editForm" style="display:none; border:1px solid #ddd; padding:15px; margin-top:15px; background:#fafafa;">
+  <h3>Izmeni materijal</h3>
+
+  <input id="editId" type="number" placeholder="ID" disabled>
+  <input id="editIme" placeholder="Ime">
+  <input id="editTip" placeholder="Tip">
+  <input id="editGodina" type="number" placeholder="Godina">
+  <input id="editDifficulty" type="number" step="0.1" placeholder="Difficulty">
+  <input id="editUrl" type="url" placeholder="Url">
+  <input id="editBrojStrana" type="number" placeholder="Broj strana">
+  <input id="editTrajanje" type="number" placeholder="Trajanje">
+
+  <div style="margin-top:10px;">
+    <button type="button" onclick="sacuvajIzmenu()">Sačuvaj</button>
+    <button type="button" onclick="zatvoriEdit()">Otkaži</button>
+  </div>
+</div>
+
+<table>
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Naziv</th>
+            <th>Tip</th>
+            <th>Godina</th>
+            <th>Difficulty</th>
+            <th>URL</th>
+            <th>Broj strana</th>
+            <th>Trajanje</th>
+            <th>Edit</th>
+            <th>Delete</th>
+        </tr>
+    </thead>
+    <tbody id="materijalTable"></tbody>
+</table>
+
+<script src="js/api.js"></script>
+<script src="js/materijali.js"></script>
+</body>
+</html>

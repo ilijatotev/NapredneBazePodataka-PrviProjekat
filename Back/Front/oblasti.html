@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Oblasti</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<nav>
+    <a href="index.html">Početna</a>
+    <a href="studenti.html">Studenti</a>
+    <a href="predmeti.html">Predmeti</a>
+    <a href="oblasti.html">Oblasti</a>
+    <a href="materijali.html">Materijali</a>
+    <a href="ispiti.html">Ispit</a>
+</nav>
+<hr>
+
+<h2>Oblasti</h2>
+
+<!-- Forma za dodavanje -->
+<h3>Dodaj oblast</h3>
+<div>
+    <input id="ime" placeholder="Ime oblasti">
+    <input id="opis" placeholder="Opis">
+    <input id="difficulty"  placeholder="Difficulty">
+    <input id="importance" placeholder="Importance">
+    <button type="button" onclick="dodajOblast(event)">Dodaj</button>
+</div>
+
+<div id="oblastMsg" style="margin-top:10px; font-weight:bold;"></div>
+
+<div id="editForm" style="display:none; border:1px solid #ddd; padding:15px; margin-top:15px; background:#fafafa;">
+  <h3>Izmeni oblast</h3>
+
+  <input id="editId" type="number" placeholder="ID" disabled>
+  <input id="editIme" placeholder="Ime oblasti">
+  <input id="editOpis" placeholder="Opis">
+  <input id="editDifficulty" type="number" placeholder="Difficulty">
+  <input id="editImportance" type="number" placeholder="Importance">
+
+  <div style="margin-top:10px;">
+    <button type="button" onclick="sacuvajIzmenu()">Sačuvaj</button>
+    <button type="button" onclick="zatvoriEdit()">Otkaži</button>
+  </div>
+</div>
+
+<table>
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Ime</th>
+            <th>Opis</th>
+            <th>Difficulty</th>
+            <th>Importance</th>
+            <th>Edit</th>
+            <th>Delete</th>
+        </tr>
+    </thead>
+    <tbody id="oblastTable"></tbody>
+</table>
+
+<!-- DODATO: Dodaj pokrivanje oblasti -->
+<h3>Dodaj pokrivanje oblasti</h3>
+<div style="border:1px solid #ddd; padding:12px; background:#fafafa; margin-bottom:12px;">
+    
+    <div style="display:flex; gap:10px; flex-wrap:wrap;">
+        <div style="min-width:220px; flex:1;">
+            <label style="font-size:12px; color:#666;">Predmet</label>
+            <select id="pkPredmet" style="width:100%;">
+                <option value="" selected disabled>Učitavanje predmeta...</option>
+            </select>
+        </div>
+
+        <div style="min-width:220px; flex:1;">
+            <label style="font-size:12px; color:#666;">Oblast</label>
+            <select id="pkOblast" style="width:100%;">
+                <option value="" selected disabled>Učitavanje oblasti...</option>
+            </select>
+        </div>
+    </div>
+
+    <div style="display:flex; gap:10px; margin-top:10px; flex-wrap:wrap;">
+        <div style="min-width:160px; flex:1;">
+            <label style="font-size:12px; color:#666;">Weight</label>
+            <input id="pkWeight" type="number" step="0.01" placeholder="npr. 0.75" style="width:100%;">
+        </div>
+
+        <div style="min-width:160px; flex:1;">
+            <label style="font-size:12px; color:#666;">Dubina</label>
+            <input id="pkDubina" type="number" step="1" min="0" placeholder="npr. 1" style="width:100%;">
+        </div>
+
+        <div style="min-width:160px; flex:1;">
+            <label style="font-size:12px; color:#666;">Required</label>
+            <select id="pkRequired" style="width:100%;">
+                <option value="true">Da</option>
+                <option value="false">Ne</option>
+            </select>
+        </div>
+    </div>
+
+    <button type="button" style="margin-top:10px;" onclick="dodajPokrivanjeOblasti(event)">
+        Dodaj pokrivanje
+    </button>
+
+    <div id="pkMsg" style="margin-top:10px; font-weight:bold;"></div>
+</div>
+
+<script src="js/api.js"></script>
+<script src="js/oblasti.js"></script>
+</body>
+</html>

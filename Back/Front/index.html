@@ -1,0 +1,146 @@
+<script>
+    const role = localStorage.getItem("role");
+
+    if (role !== "Admin") {
+        window.location.href = "login.html";
+    }
+</script>
+
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+    <meta charset="UTF-8">
+    <title>Sistem za preporuku predmeta</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .hero {
+            text-align: center;
+            margin-top: 40px;
+        }
+
+        .hero h1 {
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+
+        .hero p {
+            font-size: 16px;
+            color: #555;
+        }
+
+        .sections {
+            margin-top: 50px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            border: 1px solid #ddd;
+            padding: 20px;
+            border-radius: 8px;
+            background-color: #fafafa;
+        }
+
+        .card h3 {
+            margin-bottom: 10px;
+        }
+
+        .card a {
+            display: inline-block;
+            margin-top: 10px;
+            text-decoration: none;
+            font-weight: bold;
+            color: #3498db;
+        }
+
+        .card a:hover {
+            text-decoration: underline;
+        }
+
+        .info {
+            margin-top: 50px;
+            padding: 20px;
+            background-color: #f4f6f8;
+            border-radius: 8px;
+        }
+
+        .login-icon {
+        position: absolute;
+        top: 20px;
+        right: 30px;
+        font-size: 16px;
+        cursor: pointer;
+    }
+
+    .login-icon a {
+        text-decoration: none;
+        color: #2c3e50;
+    }
+
+    .login-icon a:hover {
+        color: #3498db;
+    }
+    </style>
+</head>
+<body>
+
+<nav>
+    <a href="index.html">Početna</a>
+    <a href="studenti.html">Studenti</a>
+    <a href="predmeti.html">Predmeti</a>
+    <a href="oblasti.html">Oblasti</a>
+    <a href="materijali.html">Materijali</a>
+    <a href="ispiti.html">Ispit</a>
+</nav>
+
+<div class="login-icon">
+    <a href="login.html"> Logout</a>
+</div>
+
+<hr>
+
+<div class="hero">
+    <h1>Sistem za preporuku predmeta studentima Elektronskog fakulteta</h1>
+    <p>
+        Web aplikacija koja omogucava studentima da dobiju preporuke izbornih predmeta na narednim godinama studija na osnovu licnih interesovanja i znanja.
+</div>
+
+<div class="sections">
+    <div class="card">
+        <h3>Studenti</h3>
+        <p>Pregled i upravljanje studentima sistema.</p>
+        <a href="studenti.html">Otvori stranicu →</a>
+    </div>
+
+    <div class="card">
+        <h3>Predmeti</h3>
+        <p>Pregled i upravljanje predmetima fakulteta.</p>
+        <a href="predmeti.html">Otvori stranicu →</a>
+    </div>
+
+    <div class="card">
+        <h3>Oblasti</h3>
+        <p>Organizacija predmeta po oblastima.</p>
+        <a href="oblasti.html">Otvori stranicu →</a>
+    </div>
+
+    <div class="card">
+        <h3>Materijali</h3>
+        <p>Pregled nastavnih materijala i resursa.</p>
+        <a href="materijali.html">Otvori stranicu →</a>
+    </div>
+</div>
+
+<div class="info">
+    <h3>O sistemu</h3>
+    <p>
+        Sistem je zasnovan na graf bazi podataka (Neo4j) i omogućava modelovanje odnosa
+        između studenata, predmeta, oblasti i materijala.  
+        Na osnovu ovih odnosa, sistem može da posluži kao osnova za implementaciju
+        preporuka predmeta studentima.
+    </p>
+</div>
+
+</body>
+</html>

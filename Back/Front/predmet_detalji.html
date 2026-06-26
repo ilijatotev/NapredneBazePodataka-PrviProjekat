@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+    <meta charset="UTF-8">
+    <title>Informacije o predmetu</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .container { padding: 20px; }
+        
+        .back-nav { margin-bottom: 20px; }
+        
+        .grid-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .section-card {
+            border: 1px solid #ddd;
+            padding: 15px;
+            background: #fafafa;
+            border-radius: 4px;
+        }
+
+        .full-width { grid-column: span 2; }
+
+        h2, h3 { margin-top: 0; color: #333; }
+
+        .info-list { list-style: none; padding: 0; }
+        .info-list li {
+            padding: 8px 0;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .badge {
+            font-size: 11px;
+            padding: 3px 8px;
+            border-radius: 4px;
+            text-transform: uppercase;
+            font-weight: bold;
+        }
+        .status-required { background: #fff5f5; border: 1px solid #ffb3b3; color: #c53030; }
+        .status-optional { background: #f0fff4; border: 1px solid #c6f6d5; color: #2f855a; }
+
+        .filter-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        select { padding: 6px; border: 1px solid #ddd; background: #fff; }
+        
+        .row-item {
+            padding: 12px;
+            border: 1px solid #eee;
+            background: #fff;
+            margin-bottom: 8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="back-nav">
+        <button type="button" onclick="window.history.back()">Nazad</button>
+    </div>
+
+    <h2 id="naslovPredmeta">Učitavanje...</h2>
+
+    <div class="grid-container">
+        
+        <div class="section-card">
+            <h3>Opšte informacije</h3>
+            <ul class="info-list">
+                <li><span>ESPB:</span> <span id="espb" style="font-weight:bold;">--</span></li>
+                <li><span>Semestar:</span> <span id="semestar" style="font-weight:bold;">--</span></li>
+                <li><span>Status:</span> <span id="tipPredmeta" style="font-weight:bold;">--</span></li>
+            </ul>
+        </div>
+
+        <div class="grid-container" style="margin-top: 20px;">
+            <div class="section-card">
+                <h3>Slični po oblastima</h3>
+                <div id="slicniPredmeti" class="recommendation-list">Učitavanje...</div>
+            </div>
+
+            <div class="section-card">
+                <h3>Preporučeni nastavak</h3>
+                <div id="nastavakPredmeti" class="recommendation-list">Učitavanje...</div>
+            </div>
+        </div>
+
+        <div class="section-card">
+            <h3>Preporuka ispitnog roka</h3>
+            <div id="rokKontejner">
+                <div id="rokNaziv" style="font-weight: bold; font-size: 1.1em; color: #007bff;">--</div>
+                <div id="rokStatistika" style="margin-top: 8px; font-size: 13px; color: #666;">
+                    Učitavanje podataka...
+                </div>
+            </div>
+        </div>
+
+        <div class="section-card">
+            <h3>Predispitne obaveze</h3>
+            <div id="predispitneSadrzaj">Nema definisanih obaveza.</div>
+        </div>
+
+        <div class="section-card full-width">
+            <div class="filter-header">
+                <h3>Materijali za učenje</h3>
+                <select id="metodaPreporuke" onchange="osveziMaterijale()">
+                    <option value="oblasti">Preporuka materijala po oblastima</option>
+                    <option value="vaznost">Preporuka materijala po važnosti</option>
+                    <option value="godina">Preporuka materijala po godini</option>
+                </select>
+            </div>
+            <div id="materijaliSadrzaj">Učitavanje materijala...</div>
+        </div>
+
+    </div>
+</div>
+
+<script src="js/api.js"></script>
+<script src="js/predmet_detalji.js"></script>
+</body>
+</html>

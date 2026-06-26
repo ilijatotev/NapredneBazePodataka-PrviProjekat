@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Ispiti</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<nav>
+    <a href="index.html">Početna</a>
+    <a href="studenti.html">Studenti</a>
+    <a href="predmeti.html">Predmeti</a>
+    <a href="oblasti.html">Oblasti</a>
+    <a href="materijali.html">Materijali</a>
+    <a href="ispiti.html">Ispit</a>
+    <span style="float:right; cursor:pointer;" onclick="logout()">Logout</span>
+</nav>
+<hr>
+
+<h2>Ispiti i predispitne obaveze</h2>
+
+<!-- ✅ DODATO: izbor predmeta (zbog POST /Ispit/add/{predmetId}) -->
+<h3>Dodaj ispit</h3>
+<div style="border:1px solid #ddd; padding:12px; background:#fafafa; margin-bottom:12px;">
+    <select id="ispitPredmetId" style="min-width:240px;">
+        <option value="" selected disabled>Izaberi predmet</option>
+    </select>
+
+    <select id="ispitniRok">
+        <option value="" selected disabled>Izaberi ispitni rok</option>
+        <option value="januar">Januar</option>
+        <option value="april">April</option>
+        <option value="jun">Jun</option>
+        <option value="jun2">Jun 2</option>
+        <option value="septembar">Septembar</option>
+        <option value="oktobar">Oktobar</option>
+        <option value="oktobar2">Oktobar 2</option>
+    </select>
+
+    <input id="ispitGodina" type="number" placeholder="Godina">
+    <input id="ispitDatum" type="date" placeholder="Datum">
+    <input id="ispitMaxBodova" type="number" placeholder="Max bodova na ispitu">
+
+    <button type="button" onclick="addIspit(event)">Dodaj ispit</button>
+</div>
+<div id="ispitMsg" style="margin-top:10px; font-weight:bold;"></div>
+
+
+<!-- ✅ DODATO: predispitne obaveze POST /PredispitneObaveze/add/{predmetId} -->
+<h3>Dodaj predispitnu obavezu</h3>
+<div style="border:1px solid #ddd; padding:12px; background:#fafafa; margin-bottom:12px;">
+    <select id="poPredmetId" style="min-width:240px;">
+        <option value="" selected disabled>Izaberi predmet</option>
+    </select>
+
+    <select id="poTip" style="min-width:240px;">
+        <option value="" selected disabled>Izaberi tip predispitne obaveze</option>
+        <option value="Laboratorijska vezba">Laboratorijska vezba</option>
+        <option value="Projekat">Projekat</option>
+    </select>
+
+    <input id="poMaxBodova" type="number" placeholder="Max bodova">
+
+    <select id="poObavezna">
+        <option value="" selected disabled>Da li je obavezna</option>
+        <option value="true">Da</option>
+        <option value="false">Ne</option>
+    </select>
+
+    <button type="button" onclick="addPredispitna(event)">Dodaj predispitnu</button>
+</div>
+<div id="obavezaMsg" style="margin-top:10px; font-weight:bold;"></div>
+
+
+<!-- ✅ DODATO: povezivanje ispit ↔ predmet preko PoveziIspitDto -->
+<h3>Poveži ispit sa predmetom</h3>
+<div style="border:1px solid #ddd; padding:12px; background:#fafafa; margin-bottom:12px;">
+    <select id="piIspit" style="min-width:240px;">
+        <option value="" selected disabled>Izaberi ispit</option>
+    </select>
+
+    <select id="piPredmet" style="min-width:240px;">
+        <option value="" selected disabled>Izaberi predmet</option>
+    </select>
+
+    <button type="button" onclick="poveziIspitPredmet(event)">Poveži</button>
+    <div id="piMsg" style="margin-top:10px; font-weight:bold;"></div>
+</div>
+
+
+<!-- Tabela ispita -->
+<table>
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Rok</th>
+            <th>Godina</th>
+            <th>Datum</th>
+            <th>Max bodova</th>
+        </tr>
+    </thead>
+    <tbody id="ispitTable"></tbody>
+</table>
+
+<script src="js/api.js"></script>
+<script src="js/ispiti.js"></script>
+
+<script>
+    function logout() {
+        localStorage.clear();
+        window.location.href = "login.html";
+    }
+</script>
+
+</body>
+</html>

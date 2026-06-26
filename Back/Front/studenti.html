@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Studenti</title>
+  <link rel="stylesheet" href="css/style.css">
+
+  <style>
+    #studentDrawerOverlay{
+      display:none; position:fixed; inset:0;
+      background:rgba(0,0,0,.35); z-index:999;
+    }
+    #studentDrawer{
+      position:fixed; top:0; right:-440px;
+      width:440px; height:100vh; background:#fff;
+      border-left:1px solid #ddd; box-shadow:-10px 0 20px rgba(0,0,0,.08);
+      z-index:1000; padding:16px; transition:right .25s ease; overflow-y:auto;
+    }
+    #studentDrawer.open{ right:0; }
+    #studentDrawerHeader{ display:flex; justify-content:space-between; align-items:center; gap:10px; }
+    #studentDrawerClose{
+      cursor:pointer; font-size:18px; border:1px solid #ddd;
+      background:#fafafa; padding:6px 10px;
+    }
+    .drawer-section{ border-top:1px solid #eee; padding-top:12px; margin-top:12px; }
+    .predmeti-lista{ list-style:none; padding-left:0; margin:8px 0; }
+    .predmeti-lista li{
+      border:1px solid #eee; border-radius:6px; padding:10px; margin-bottom:8px;
+      display:flex; justify-content:space-between; gap:10px; align-items:center;
+    }
+    .predmet-meta{ font-size:12px; color:#666; }
+    .btn-danger{
+      border:1px solid #ffb3b3; background:#fff5f5; cursor:pointer; padding:6px 10px;
+    }
+    .row-grid{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap:10px;
+    }
+    .full{ grid-column: 1 / -1; }
+    .hint{ margin:10px 0; color:#666; }
+    input, select, button { max-width: 100%; }
+  </style>
+</head>
+<body>
+
+<script>
+  const role = localStorage.getItem("role");
+  if (role !== "Admin") window.location.href = "login.html";
+</script>
+
+<nav>
+  <a href="index.html">Početna</a>
+  <a href="studenti.html">Studenti</a>
+  <a href="predmeti.html">Predmeti</a>
+  <a href="oblasti.html">Oblasti</a>
+  <a href="materijali.html">Materijali</a>
+  <a href="ispiti.html">Ispit</a>
+  <span style="float:right; cursor:pointer;" onclick="logout()">Logout</span>
+</nav>
+<hr>
+
+<h2>Studenti</h2>
+
+<h3>Dodaj studenta</h3>
+<div>
+  <input id="ime" placeholder="Ime i prezime">
+  <input id="brIndeksa" placeholder="Broj indeksa">
+
+  <select id="godina">
+    <option value="" selected disabled>Izaberi godinu</option>
+    <option value="1">1</option><option value="2">2</option>
+    <option value="3">3</option><option value="4">4</option>
+  </select>
+
+  <select id="smer">
+    <option value="" selected disabled>Izaberi smer</option>
+    <option value="Elektroenergetika">Elektroenergetika</option>
+    <option value="Racunarstvo i informatika">Racunarstvo i informatika</option>
+    <option value="Elektronika">Elektronika</option>
+    <option value="Elektronske komponente i mikrosistemi">Elektronske komponente i mikrosistemi</option>
+    <option value="Upravljanje sistemima">Upravljanje sistemima</option>
+    <option value="Komunikacije i informacione tehnologije">Komunikacije i informacione tehnologije</option>
+    <option value="Opsti smer">Opsti smer</option>
+  </select>
+
+  <select id="akreditacija">
+    <option value="" selected disabled>Izaberi akreditaciju</option>
+    <option value="2019">2019</option>
+    <option value="2013">2013</option>
+  </select>
+
+  <input id="sifra" placeholder="Šifra">
+  <button type="button" onclick="dodajStudenta(event)">Dodaj</button>
+</div>
+
+<div id="studentMsg" style="margin-top:10px; font-weight:bold;"></div>
+
+<h3>Obriši studenta po id-ju</h3>
+<div>
+  <input id="deleteId" type="number" placeholder="ID studenta">
+  <button type="button" onclick="obrisiStudenta(event)">Obriši</button>
+</div>
+
+<div class="filteri">
+  <div class="filter-box">
+    <h3>Filter po godini studija</h3>
+    <select id="filterGodina">
+      <option value="" selected disabled>Izaberi godinu</option>
+      <option value="1">1</option><option value="2">2</option>
+      <option value="3">3</option><option value="4">4</option>
+    </select>
+    <button type="button" onclick="filtrirajPoGodini()">Filtriraj</button>
+    <button type="button" onclick="ponistiFilter()">Poništi</button>
+  </div>
+
+  <div class="filter-box">
+    <h3>Filter po smeru studija</h3>
+    <select id="filterSmer">
+      <option value="" selected disabled>Izaberi smer</option>
+      <option value="Elektroenergetika">Elektroenergetika</option>
+      <option value="Racunarstvo i informatika">Racunarstvo i informatika</option>
+      <option value="Elektronika">Elektronika</option>
+      <option value="Elektronske komponente i mikrosistemi">Elektronske komponente i mikrosistemi</option>
+      <option value="Upravljanje sistemima">Upravljanje sistemima</option>
+      <option value="Komunikacije i informacione tehnologije">Komunikacije i informacione tehnologije</option>
+      <option value="Opsti smer">Opsti smer</option>
+    </select>
+    <button type="button" onclick="filtrirajPoSmeru()">Filtriraj</button>
+    <button type="button" onclick="ponistiFilter()">Poništi</button>
+  </div>
+</div>
+
+<div id="editForm" style="display:none; border:1px solid #ddd; padding:15px; margin-top:15px; background:#fafafa;">
+  <h3>Izmeni studenta</h3>
+  <input id="editId" type="number" placeholder="ID" disabled>
+  <input id="editIme" placeholder="Ime i prezime">
+  <input id="editBrIndeksa" placeholder="Broj indeksa">
+  <input id="editGodina" type="number" placeholder="Godina studija">
+  <input id="editSmer" placeholder="Smer">
+  <input id="editAkreditacija" placeholder="Akreditacija">
+  <input id="editSifra" placeholder="Šifra">
+
+  <div style="margin-top:10px;">
+    <button type="button" onclick="sacuvajIzmenu()">Sačuvaj</button>
+    <button type="button" onclick="zatvoriEdit()">Otkaži</button>
+  </div>
+</div>
+
+<div class="hint">
+  Klikni na red studenta u tabeli da otvoriš panel (upis na predmet + evidencija rezultata ispita).
+</div>
+
+<table>
+  <thead>
+    <tr>
+      <th>ID</th>
+      <th>Ime</th>
+      <th>Indeks</th>
+      <th>Godina</th>
+      <th>Smer</th>
+      <th>Akreditacija</th>
+      <th>Šifra</th>
+      <th>Edit</th>
+      <th>Delete</th>
+    </tr>
+  </thead>
+  <tbody id="studentTable"></tbody>
+</table>
+
+<!-- Drawer -->
+<div id="studentDrawerOverlay" onclick="zatvoriStudentDrawer()"></div>
+
+<div id="studentDrawer">
+  <div id="studentDrawerHeader">
+    <div>
+      <h3 style="margin:0;">Student panel</h3>
+      <div id="drawerStudentTitle" style="color:#666; font-size:14px; margin-top:4px;">
+        (odaberi studenta klikom na tabelu)
+      </div>
+    </div>
+    <button id="studentDrawerClose" type="button" onclick="zatvoriStudentDrawer()">X</button>
+  </div>
+
+  <input type="hidden" id="selectedStudentId">
+
+  <!-- Upis na predmete -->
+  <div class="drawer-section">
+    <h4 style="margin:0 0 6px 0;">Upisani predmeti</h4>
+    <div id="drawerPredmetiMsg" style="color:#666; font-size:13px;"></div>
+    <ul id="drawerPredmetiList" class="predmeti-lista"></ul>
+  </div>
+
+  <div class="drawer-section">
+    <h4 style="margin:0 0 8px 0;">Dodaj novi predmet</h4>
+
+    <select id="drawerPredmetSelect" style="width:100%;">
+      <option value="" selected disabled>Izaberi predmet</option>
+    </select>
+
+    <div style="margin-top:10px;">
+      <label style="font-size:12px; color:#666;">Školska godina</label>
+      <input id="drawerGodina" placeholder="npr. 2024/2025" value="2024/2025" style="width:100%;">
+    </div>
+
+    <button type="button" style="margin-top:10px; width:100%;" onclick="upisiSelektovanogStudentaNaPredmet()">
+      Upiši na predmet
+    </button>
+
+    <div id="drawerUpisMsg" style="margin-top:10px; font-weight:bold;"></div>
+  </div>
+
+  <div class="drawer-section">
+    <h4>Predispitne obaveze – unos bodova</h4>
+
+    <select id="drawerPoSelect" style="width:100%;">
+      <option value="" selected disabled>Izaberi predispitnu obavezu</option>
+    </select>
+
+    <div style="margin-top:10px;">
+      <label>Bodovi</label>
+      <input id="drawerPoBodovi" type="number" min="0" placeholder="npr. 25" style="width:100%;">
+    </div>
+
+    <button type="button" style="margin-top:10px; width:100%;" onclick="unesiBodoveZaPO()">
+      Unesi bodove
+    </button>
+
+    <div id="drawerPoMsg" style="margin-top:10px; font-weight:bold;"></div>
+  </div>
+
+  <!-- Evidentiraj rezultat (student - ispit) -->
+  <div class="drawer-section">
+    <h4 style="margin:0 0 8px 0;">Evidentiraj rezultat ispita</h4>
+
+    <select id="drawerIspitSelect" class="full" style="width:100%;">
+      <option value="" selected disabled>Izaberi ispit</option>
+    </select>
+
+    <div class="row-grid" style="margin-top:10px;">
+      <div>
+        <label style="font-size:12px; color:#666;">Bodovi</label>
+        <input id="drawerBodovi" type="number" min="0" placeholder="npr. 78">
+      </div>
+      <div>
+        <label style="font-size:12px; color:#666;">Ocena</label>
+        <input id="drawerOcena" type="number" min="5" max="10" placeholder="5-10">
+      </div>
+    </div>
+
+    <button type="button" style="margin-top:10px; width:100%;" onclick="evidentirajRezultatZaStudenta()">
+      Sačuvaj rezultat
+    </button>
+
+    <div id="drawerRezultatMsg" style="margin-top:10px; font-weight:bold;"></div>
+  </div>
+</div>
+
+<script src="js/api.js"></script>
+<script src="js/studenti.js"></script>
+
+<script>
+  function logout() {
+    localStorage.clear();
+    window.location.href = "login.html";
+  }
+
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") {
+      if (typeof zatvoriStudentDrawer === "function") zatvoriStudentDrawer();
+    }
+  });
+</script>
+
+</body>
+</html>

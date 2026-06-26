@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+  <meta charset="UTF-8" />
+  <title>Materijali</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<script>
+  const role = localStorage.getItem("role");
+  if (role !== "Student") window.location.href = "login.html";
+</script>
+
+<nav>
+  <a href="student-home.html">Početna</a>
+  <a href="predmet_student.html">Predmeti</a>
+  <a href="oblast_student.html">Oblasti</a>
+  <a href="materijal_student.html">Materijali</a>
+  <a href="preporuke.html">Preporučeni predmeti</a>
+  <span style="float:right; cursor:pointer;" onclick="logout()">Logout</span>
+</nav>
+<hr>
+
+<h2>Materijali</h2>
+<p>Prikaz dostupnih materijala.</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Naziv materijala</th>
+      <th>Opis materijala</th>
+      <th>Url</th>
+    </tr>
+  </thead>
+  <tbody id="materialTable"></tbody>
+</table>
+
+<script src="js/api.js"></script>
+<script src="js/materijal_student.js"></script>
+<script>
+  function logout(){ localStorage.clear(); window.location.href="login.html"; }
+</script>
+
+</body>
+</html>

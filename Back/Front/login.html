@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+    <meta charset="UTF-8">
+    <title>Login</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .login-box {
+            width: 350px;
+            margin: 120px auto;
+            padding: 25px;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            background: #fafafa;
+            text-align: center;
+        }
+
+        .login-box h2 {
+            margin-bottom: 15px;
+        }
+
+        .login-box input {
+            width: 90%;
+            padding: 10px;
+            margin: 6px 0;
+        }
+
+        .login-box button {
+            width: 95%;
+            padding: 10px;
+            margin-top: 10px;
+            font-weight: bold;
+        }
+
+        .error {
+            color: red;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="login-box">
+    <h2>Login</h2>
+    <p>Sistem za preporuku predmeta</p>
+
+    <input type="text" id="brIndeksa" placeholder="Broj indeksa">
+    <input type="password" id="sifra" placeholder="Šifra">
+
+    <button onclick="login()">Prijavi se</button>
+
+    <div id="error" class="error"></div>
+</div>
+
+<script>
+async function login() {
+    const brIndeksa = document.getElementById("brIndeksa").value.trim();
+    const sifra = document.getElementById("sifra").value.trim();
+
+    if (!brIndeksa || !sifra) {
+        error.innerText = "Unesi broj indeksa i šifru!";
+        return;
+    }
+
+    try {
+        const res = await fetch("http://localhost:5209/api/Auth/login", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ brIndeksa, sifra })
+        });
+
+        if (!res.ok) {
+            error.innerText = "Pogrešan broj indeksa ili šifra!";
+            return;
+        }
+
+        const data = await res.json();
+
+        // čuvamo u localStorage
+        localStorage.setItem("role", data.role);
+        localStorage.setItem("loggedIn", "true");
+
+        if (data.role === "Admin") {
+            window.location.href = "index.html"; // admin panel
+        } 
+        else {
+            localStorage.setItem("studentId", data.studentId);
+            localStorage.setItem("brIndeksa", data.brIndeksa);
+            localStorage.setItem("ime", data.ime);
+
+            window.location.href = "student_home.html"; // student panel
+        }
+    }
+    catch (err) {
+        console.error(err);
+        error.innerText = "Greška pri povezivanju sa serverom!";
+    }
+}
+</script>
+
+</body>
+</html>

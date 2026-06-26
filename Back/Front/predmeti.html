@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Predmeti</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<nav>
+    <a href="index.html">Početna</a>
+    <a href="studenti.html">Studenti</a>
+    <a href="predmeti.html">Predmeti</a>
+    <a href="oblasti.html">Oblasti</a>
+    <a href="materijali.html">Materijali</a>
+    <a href="ispiti.html">Ispit</a>
+    <span style="float:right; cursor:pointer;" onclick="logout()">Logout</span>
+</nav>
+<hr>
+
+<h2>Predmeti</h2>
+
+<!-- Forma za dodavanje -->
+<h3>Dodaj predmet</h3>
+<div>
+    <input id="ime" placeholder="Ime predmeta">
+
+    <select id="semestar">
+        <option value="" selected disabled>Izaberi semestar</option>
+        <option value="1">1</option>
+        <option value="2">2</option>
+        <option value="3">3</option>
+        <option value="4">4</option>
+        <option value="5">5</option>
+        <option value="6">6</option>
+        <option value="7">7</option>
+        <option value="8">8</option>
+    </select>
+
+    <select id="tip">
+        <option value="" selected disabled>Izaberi tip</option>
+        <option value="obavezni">Obavezni</option>
+        <option value="izborni">Izborni</option>
+    </select>
+
+    <select id="godina">
+        <option value="" selected disabled>Izaberi godinu</option>
+        <option value="1">1</option>
+        <option value="2">2</option>
+        <option value="3">3</option>
+        <option value="4">4</option>
+    </select>
+
+    <input id="espb" placeholder="ESPB">
+    <input id="difficulty" placeholder="Difficulty"> 
+    <button type="button" onclick="dodajPredmet(event)">Dodaj</button>
+</div>
+
+<div id="predmetMsg" style="margin-top:10px; font-weight:bold;"></div>
+
+<!-- Filteri po semestru i godini -->
+<div class="filteri">
+    
+    <div class="filter-box">
+        <h3>Filter po semestru</h3>
+        <select id="filterSemestar">
+            <option value="" selected disabled>Izaberi semestar</option>
+            <option value="1">1</option>
+            <option value="2">2</option>
+            <option value="3">3</option>
+            <option value="4">4</option>
+            <option value="5">5</option>
+            <option value="6">6</option>
+            <option value="7">7</option>
+            <option value="8">8</option>
+        </select>
+
+        <button type="button" onclick="filtrirajPoSemestru()">Filtriraj</button>
+        <button type="button" onclick="ponistiFilter()">Poništi</button>
+    </div>
+</div>
+
+<div id="editForm" style="display:none; border:1px solid #ddd; padding:15px; margin-top:15px; background:#fafafa;">
+  <h3>Izmeni predmet</h3>
+
+  <input id="editId" type="number" placeholder="ID" disabled>
+  <input id="editIme" placeholder="Ime predmeta">
+  <input id="editSemestar" type="number" placeholder="Semestar">
+  <input id="editTip" placeholder="Tip">
+  <input id="editGodina" type="number" placeholder="Godina">
+  <input id="editEspb" type="number" placeholder="ESPB">
+  <input id="editDifficulty" type="number"  placeholder="Difficulty">
+
+  <div style="margin-top:10px;">
+    <button type="button" onclick="sacuvajIzmenu()">Sačuvaj</button>
+    <button type="button" onclick="zatvoriEdit()">Otkaži</button>
+  </div>
+</div>
+
+<table>
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Ime</th>
+            <th>Semestar</th>
+            <th>Tip</th>
+            <th>Godina</th>
+            <th>ESPB</th>
+            <th>Difficulty</th>
+            <th>Edit</th>
+            <th>Delete</th>
+        </tr>
+    </thead>
+    <tbody id="predmetTable"></tbody>
+</table>
+
+<script src="js/api.js"></script>
+<script src="js/predmeti.js"></script>
+</body>
+</html>

@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+    <meta charset="UTF-8">
+    <title>Studentski Panel</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .container { padding: 20px; }
+        
+        .stats-bar {
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .stat-card {
+            flex: 1;
+            background: #fff;
+            border: 1px solid #ddd;
+            padding: 15px;
+            border-radius: 4px;
+            text-align: center;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+        }
+
+        .stat-label {
+            display: block;
+            font-size: 11px;
+            color: #888;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 5px;
+        }
+
+        .stat-value {
+            display: block;
+            font-size: 20px;
+            font-weight: bold;
+            color: #007bff;
+        }
+
+        .header-actions { 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center; 
+            margin-bottom: 20px;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 10px;
+        }
+
+        .grid-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .section-card {
+            border: 1px solid #ddd;
+            padding: 15px;
+            background: #fafafa;
+            border-radius: 4px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        h2, h3 { margin: 0; color: #333; }
+
+        table { width: 100%; border-collapse: collapse; background: #fff; margin-top: 10px; }
+        th, td { border: 1px solid #eee; padding: 10px; text-align: left; font-size: 14px; }
+        th { background: #f8f9fa; color: #666; font-weight: 600; text-transform: uppercase; font-size: 11px; }
+        
+        .btn-logout { cursor: pointer; border: 1px solid #ccc; background: #fff; padding: 6px 12px; font-size: 14px; }
+        .btn-logout:hover { background: #f0f0f0; }
+
+        .btn-inline {
+            padding: 5px 10px;
+            font-size: 12px;
+            background: #007bff;
+            color: white;
+            border: none;
+            border-radius: 3px;
+            cursor: pointer;
+        }
+        .btn-inline:hover { background: #0056b3; }
+
+        .dashboard-footer { margin-top: 30px; display: flex; justify-content: center; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header-actions">
+        <h2>Studentski Dashboard</h2>
+        <span class="btn-logout" onclick="logout()">Izloguj se</span>
+    </div>
+
+    <div class="stats-bar">
+        <div class="stat-card">
+            <span class="stat-label">Ukupno ESPB</span>
+            <span class="stat-value" id="statEspb">-</span>
+        </div>
+        <div class="stat-card">
+            <span class="stat-label">Prosečna ocena</span>
+            <span class="stat-value" id="statProsek">-</span>
+        </div>
+        <div class="stat-card">
+            <span class="stat-label">Položeni ispiti</span>
+            <span class="stat-value" id="statPolozeno">-</span>
+        </div>
+        <div class="stat-card">
+            <span class="stat-label">Trenutni semestar</span>
+            <span class="stat-value" id="statSemestar">-</span>
+        </div>
+    </div>
+
+    <div class="grid-container">
+        
+        <div class="section-card">
+            <div class="card-header">
+                <h3>Upisani predmeti</h3>
+                <button class="btn-inline" onclick="window.location.href='preporuke.html'">Pronađi nove predmete</button>
+            </div>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Predmet</th>
+                        <th>Sem.</th>
+                        <th>ESPB</th>
+                    </tr>
+                </thead>
+                <tbody id="slusaTable"></tbody>
+            </table>
+        </div>
+
+        <div class="section-card">
+            <h3>Poeni sa predispitnih obaveza</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Predmet</th>
+                        <th>Obaveza</th>
+                        <th>Poeni</th>
+                    </tr>
+                </thead>
+                <tbody id="predispitneTable"></tbody>
+            </table>
+        </div>
+
+        <div class="section-card">
+            <div class="card-header">
+                <h3>Istorija polaganja</h3>
+            </div>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Predmet</th>
+                        <th>Ocena</th>
+                        <th>Rok</th>
+                    </tr>
+                </thead>
+                <tbody id="istorijaTable"></tbody>
+            </table>
+        </div>
+
+        <div class="section-card">
+            <h3>Položeni ispiti</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Predmet</th>
+                        <th>Ocena</th>
+                        <th>Rok</th>
+                    </tr>
+                </thead>
+                <tbody id="polozeniTable"></tbody>
+            </table>
+        </div>
+
+    </div>
+</div>
+
+<script src="js/api.js"></script>
+<script src="js/student_dashboard.js"></script>
+<script>
+    function logout() {
+        localStorage.clear();
+        window.location.href = "login.html";
+    }
+</script>
+</body>
+</html>

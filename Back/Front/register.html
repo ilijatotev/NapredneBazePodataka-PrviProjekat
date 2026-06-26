@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+  <meta charset="UTF-8" />
+  <title>Registracija</title>
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .box {
+      width: 420px;
+      margin: 80px auto;
+      padding: 25px;
+      border: 1px solid #ddd;
+      border-radius: 10px;
+      background: #fafafa;
+      text-align: center;
+    }
+    .box input {
+      width: 92%;
+      padding: 10px;
+      margin: 6px 0;
+    }
+    .box button {
+      width: 96%;
+      padding: 10px;
+      margin-top: 10px;
+      font-weight: bold;
+    }
+    .row {
+      display: flex;
+      gap: 8px;
+      justify-content: space-between;
+    }
+    .row input {
+      width: 100%;
+    }
+    .error { color: red; margin-top: 10px; }
+    .ok { color: green; margin-top: 10px; }
+  </style>
+</head>
+<body>
+
+<div class="box">
+  <h2>Registracija studenta</h2>
+  <p>Unesite podatke za kreiranje naloga</p>
+
+  <input id="ime" placeholder="Ime i prezime">
+
+  <div class="row">
+    <input id="brIndeksa" placeholder="Broj indeksa (npr. 19074)">
+    <input id="sifra" type="password" placeholder="Šifra">
+  </div>
+
+  <div class="row">
+    <input id="godina" type="number" placeholder="Godina (1-4)">
+    <input id="akreditacija" placeholder="Akreditacija (npr. 2019)">
+  </div>
+
+  <input id="smer" placeholder="Smer (npr. RI)">
+
+  <button onclick="registerStudent()">Registruj se</button>
+
+  <p style="margin-top:12px;">
+    Već imate nalog?
+    <a href="login.html">Prijavite se</a>
+  </p>
+
+  <div id="msg" class="error"></div>
+</div>
+
+<script>
+async function registerStudent() {
+  const ime = document.getElementById("ime").value.trim();
+  const brIndeksa = document.getElementById("brIndeksa").value.trim();
+  const sifra = document.getElementById("sifra").value.trim();
+  const godina = parseInt(document.getElementById("godina").value, 10);
+  const smer = document.getElementById("smer").value.trim();
+  const akreditacija = document.getElementById("akreditacija").value.trim();
+  const msg = document.getElementById("msg");
+
+  msg.className = "error";
+  msg.innerText = "";
+
+  if (!ime || !brIndeksa || !sifra || !smer || !akreditacija || !godina) {
+    msg.innerText = "Popunite sva polja.";
+    return;
+  }
+
+  if (godina < 1 || godina > 8) {
+    msg.innerText = "Godina mora biti između 1 i 8.";
+    return;
+  }
+
+  const url = "http://localhost:5209/api/Students/dodajStudenta";
+
+  const payload = {
+    ime: ime,
+    brIndeksa: brIndeksa,
+    sifra: sifra,
+    godina: godina,
+    smer: smer,
+    akreditacija: akreditacija
+  };
+
+  try {
+    const res = await fetch(url, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload)
+    });
+
+    if (!res.ok) {
+      const text = await res.text();
+      msg.innerText = "Registracija nije uspela. " + (text || "");
+      return;
+    }
+
+    msg.className = "ok";
+    msg.innerText = "Uspešna registracija! Preusmeravam na login...";
+
+    setTimeout(() => {
+      window.location.href = "login.html";
+    }, 800);
+  } catch (e) {
+    console.error(e);
+    msg.innerText = "Greška pri povezivanju sa serverom.";
+  }
+}
+</script>
+
+</body>
+</html>
